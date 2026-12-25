@@ -3,10 +3,10 @@
 One-click layout decoration for the level editor, with presets such as
 **Slaughterhouse** and **Acheron**.
 
-Targets **Geode v5.x** and **Geometry Dash 2.2081** (Windows, macOS, Android, iOS).
+Targets **Geode v6.2.0** and **Geometry Dash 2.2091** (Windows, macOS, Android, iOS).
 
 > **Read this first — build status.**
-> I wrote this against the Geode v5 docs and the community object-ID list, but I
+> I wrote this against the Geode SDK docs and the community object-ID list, but I
 > could not compile it against the real Geode SDK or run it inside Geometry Dash
 > (no SDK/network in my sandbox). What I *did* verify: the whole generator
 > (`Presets` + `Generator`) compiles with `-Wall -Wextra` and passes a native test
@@ -83,7 +83,7 @@ the settings so everything lands on its own editor layer.
 
 ### Before you build
 - In `mod.json` change `"id"` (`yourname.auto-deco`) and `"developer"` to your own.
-- If your Geode SDK is a newer 5.x, set `"geode"` to your installed version
+- If you use a different Geode SDK, set `"geode"` and the platform `gd` versions to match
   (`geode sdk version`) and the `"gd"` versions to the GD version it supports.
 
 ---
@@ -116,7 +116,7 @@ Most likely spots (all small):
 
 | Symptom | Where | Likely fix |
 |---|---|---|
-| `Popup::init` argument errors | `DecoPopup.cpp` `init()` | Match the signature in the Geode v5 `Popup` docs |
+| `Popup::init` argument errors | `DecoPopup.cpp` `init()` | Match the signature in the Geode `Popup` docs |
 | `ButtonSprite::create` / `Notification::create` overload errors | `DecoPopup.cpp`, `main.cpp` | Adjust to the overloads in your SDK |
 | `listenForKeybindSettingPresses` not found | bottom of `main.cpp` | Delete that `$on_game(Loaded)` block and the `open-popup-keybind` setting in `mod.json` — the mod works fine without the hotkey |
 | `createObjectsFromString` / `getAllObjects` / `removeObject` | `Bridge.cpp` | Check the signature in the Geode `LevelEditorLayer` docs |
